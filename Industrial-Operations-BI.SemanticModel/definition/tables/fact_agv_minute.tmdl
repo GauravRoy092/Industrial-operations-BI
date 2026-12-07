@@ -1,0 +1,109 @@
+table fact_agv_minute
+	lineageTag: 41bb95fc-10d4-4265-bd67-60ae3521ade1
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e8ee1ced-1949-4b49-81d0-14168ae695c2
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_key
+		dataType: string
+		lineageTag: 8db0cdb9-8338-449e-af7d-ad176e5c0890
+		summarizeBy: none
+		sourceColumn: component_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_key
+		dataType: string
+		lineageTag: 694fe511-9a13-4404-81ea-0928b9670f30
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: d13e2ef8-152a-40f9-866f-06d4fce07c4f
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_m
+		dataType: double
+		lineageTag: 7a9020fe-30e4-4677-9202-5a2a8c070941
+		summarizeBy: sum
+		sourceColumn: distance_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_speed_mps
+		dataType: double
+		lineageTag: 711dd2ad-5291-452f-b6b7-fa4847f86bc4
+		summarizeBy: sum
+		sourceColumn: avg_speed_mps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_speed_mps
+		dataType: double
+		lineageTag: 99b41564-b331-429c-b446-e1e923cd89a2
+		summarizeBy: sum
+		sourceColumn: max_speed_mps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 7222073e-b251-42eb-a88b-83b858ecc58b
+		summarizeBy: sum
+		sourceColumn: samples
+
+		annotation SummarizationSetBy = Automatic
+
+	column moving_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 3101053a-0663-41d0-8749-ffd457fa8340
+		summarizeBy: sum
+		sourceColumn: moving_samples
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total distance travelled by AGVs in kilometres.
+	measure 'Total AGV Distance (km)' = DIVIDE(SUM(fact_agv_minute[distance_m]), 1000, 0)
+		formatString: #,##0.1
+
+	/// Average AGV speed in metres per second.
+	measure 'Avg AGV Speed (m/s)' = AVERAGE(fact_agv_minute[avg_speed_mps])
+		formatString: 0.00
+
+	/// Peak AGV speed recorded in metres per second.
+	measure 'Max AGV Speed (m/s)' = MAX(fact_agv_minute[max_speed_mps])
+		formatString: 0.00
+
+	partition fact_agv_minute = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_agv_minute_Sheet = Source{[Item="fact_agv_minute",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_agv_minute_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"time_key", Int64.Type}, {"component_key", type text}, {"zone_key", type text}, {"site_key", type text}, {"distance_m", type number}, {"avg_speed_mps", type number}, {"max_speed_mps", type number}, {"samples", Int64.Type}, {"moving_samples", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

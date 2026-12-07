@@ -1,0 +1,94 @@
+table fact_equipment_state
+	lineageTag: b976ee9f-c5ea-442e-8e53-26a3151f90e7
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a1777c1-227e-4880-878e-4ae03079b41c
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_key
+		dataType: string
+		lineageTag: 1f23a719-4ea4-41ea-8b8f-bea8d34705e3
+		summarizeBy: none
+		sourceColumn: component_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_key
+		dataType: string
+		lineageTag: 3f24e40c-15f2-433c-a706-77fbeec97bc0
+		summarizeBy: none
+		sourceColumn: state_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_key
+		dataType: string
+		lineageTag: 47dea5b1-eecd-4d11-8b93-9fa0356853f1
+		summarizeBy: none
+		sourceColumn: line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: 5eda0a7a-700b-48b7-b783-af1c34542d3d
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_s
+		dataType: double
+		lineageTag: dbe458cf-bbf4-4b3d-a8c6-f48257f45187
+		summarizeBy: sum
+		sourceColumn: started_s
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column duration_s
+		dataType: double
+		lineageTag: 18084ecd-17f9-4f52-8e47-381a0d729fae
+		summarizeBy: sum
+		sourceColumn: duration_s
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 01fc2b01-262c-414a-addd-1466ee3ff4b6
+		summarizeBy: sum
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total equipment state duration in hours.
+	measure 'Total Equipment Duration (hrs)' = DIVIDE(SUM(fact_equipment_state[duration_s]), 3600, 0)
+		formatString: #,##0.0
+
+	/// Percentage of total equipment duration spent in active state.
+	measure 'Equipment Active Share %' = DIVIDE(CALCULATE(SUM(fact_equipment_state[duration_s]), fact_equipment_state[is_active] = 1), SUM(fact_equipment_state[duration_s]), 0)
+		formatString: 0.0%
+
+	partition fact_equipment_state = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_equipment_state_Sheet = Source{[Item="fact_equipment_state",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_equipment_state_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"time_key", Int64.Type}, {"component_key", type text}, {"state_key", type text}, {"line_key", type text}, {"site_key", type text}, {"started_s", type number}, {"duration_s", type number}, {"is_active", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

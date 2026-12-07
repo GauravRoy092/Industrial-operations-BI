@@ -1,0 +1,216 @@
+table unified_site_operations
+	lineageTag: af55d464-7c7c-40b6-a863-2320da24ce6a
+
+	column site_key
+		dataType: string
+		lineageTag: 6a3f5cf0-7ec5-4343-98c5-4cb04e70f7e0
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: 60e40ffe-24ef-4c5f-aa5f-ee940012ea01
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_type
+		dataType: string
+		lineageTag: 1dd0773d-7310-4c9b-bc54-c78324de9c5e
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 821228c4-e2be-495e-88f6-35ab24e862d5
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column telemetry_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ca5cc69-6c40-4379-8879-8b5d3c68bf0b
+		summarizeBy: sum
+		sourceColumn: telemetry_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 354bab53-239d-4aaf-9509-3af4a240f5a8
+		summarizeBy: sum
+		sourceColumn: benchmark_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column robotics_installed
+		dataType: int64
+		formatString: 0
+		lineageTag: a8254a51-8ad5-4082-a11f-78b875516ce3
+		summarizeBy: sum
+		sourceColumn: robotics_installed
+
+		annotation SummarizationSetBy = Automatic
+
+	column robots_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 827854e2-7e02-4080-96a0-74b8243449c4
+		summarizeBy: sum
+		sourceColumn: robots_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column workforce_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d3517f1-a625-4a82-943f-532c676441a4
+		summarizeBy: sum
+		sourceColumn: workforce_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column automation_assets
+		dataType: int64
+		formatString: 0
+		lineageTag: db00d9a9-a7d7-41b6-84fd-75dbe9c03d23
+		summarizeBy: sum
+		sourceColumn: automation_assets
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_hours
+		dataType: double
+		lineageTag: 726f92b7-dd50-45e4-81ab-fbebf3c18ef2
+		summarizeBy: sum
+		sourceColumn: operational_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_volume_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cbdfb68-9628-43c8-bdcc-a023144bd920
+		summarizeBy: sum
+		sourceColumn: processing_volume_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a7e7f36-9e51-4c6b-aa02-b85aacc5ed61
+		summarizeBy: sum
+		sourceColumn: transport_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f22fe1e-1ee8-459e-b19b-16fcbe640653
+		summarizeBy: sum
+		sourceColumn: incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_pick_time_sec
+		dataType: int64
+		formatString: 0
+		lineageTag: cf4f1849-236e-4a91-8e21-2fdc71b6bb3e
+		summarizeBy: sum
+		sourceColumn: avg_pick_time_sec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_saving_usd
+		dataType: int64
+		formatString: 0
+		lineageTag: 061b1663-7adb-45af-b982-17266504bd38
+		summarizeBy: sum
+		sourceColumn: cost_saving_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column messages_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 1af52d2a-09f3-4c89-b563-1566f729211f
+		summarizeBy: sum
+		sourceColumn: messages_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload_gb
+		dataType: double
+		lineageTag: 69d546b2-a974-4ffd-94e5-c1204ecf4e67
+		summarizeBy: sum
+		sourceColumn: payload_gb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_share_pct
+		dataType: double
+		lineageTag: 454e8571-21aa-4214-bb14-20c603e8d0bc
+		summarizeBy: sum
+		sourceColumn: active_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_per_robot
+		dataType: double
+		lineageTag: 0d41c05c-d9a5-4d3e-b376-10c7ed43bf96
+		summarizeBy: sum
+		sourceColumn: volume_per_robot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incidents_per_100k_units
+		dataType: double
+		lineageTag: 01fc1de5-e950-4946-871e-80113783e05c
+		summarizeBy: sum
+		sourceColumn: incidents_per_100k_units
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_saving_per_robot
+		dataType: double
+		lineageTag: 87a47dab-9327-4d5d-a11d-3892d21c9685
+		summarizeBy: sum
+		sourceColumn: cost_saving_per_robot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition unified_site_operations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    unified_site_operations_Sheet = Source{[Item="unified_site_operations",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(unified_site_operations_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"site_key", type text}, {"site_name", type text}, {"site_type", type text}, {"source", type text}, {"telemetry_available", Int64.Type}, {"benchmark_available", Int64.Type}, {"robotics_installed", Int64.Type}, {"robots_count", Int64.Type}, {"workforce_count", Int64.Type}, {"automation_assets", Int64.Type}, {"operational_hours", type number}, {"processing_volume_units", Int64.Type}, {"transport_events", Int64.Type}, {"incidents", Int64.Type}, {"avg_pick_time_sec", Int64.Type}, {"cost_saving_usd", Int64.Type}, {"messages_total", Int64.Type}, {"payload_gb", type number}, {"active_share_pct", type number}, {"volume_per_robot", type number}, {"incidents_per_100k_units", type number}, {"cost_saving_per_robot", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "exec-kpi-robots",
+  "position": {
+    "x": 780,
+    "y": 90,
+    "z": 5,
+    "height": 130,
+    "width": 360,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Total Robots"
+                }
+              },
+              "queryRef": "fact_site_kpi.Total Robots",
+              "nativeQueryRef": "Total Robots"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Robots Installed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

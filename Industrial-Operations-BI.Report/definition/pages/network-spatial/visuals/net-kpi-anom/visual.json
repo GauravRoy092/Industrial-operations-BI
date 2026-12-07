@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "net-kpi-anom",
+  "position": {
+    "x": 1286,
+    "y": 90,
+    "z": 5,
+    "height": 130,
+    "width": 614,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_anomaly_minute"
+                    }
+                  },
+                  "Property": "Anomaly Rate %"
+                }
+              },
+              "queryRef": "fact_anomaly_minute.Anomaly Rate %",
+              "nativeQueryRef": "Anomaly Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Anomaly Rate %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

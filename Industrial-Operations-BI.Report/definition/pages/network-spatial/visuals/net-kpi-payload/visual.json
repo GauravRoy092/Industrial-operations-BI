@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "net-kpi-payload",
+  "position": {
+    "x": 653,
+    "y": 90,
+    "z": 4,
+    "height": 130,
+    "width": 613,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_communications_minute"
+                    }
+                  },
+                  "Property": "Total Payload (GB)"
+                }
+              },
+              "queryRef": "fact_communications_minute.Total Payload (GB)",
+              "nativeQueryRef": "Total Payload (GB)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Payload (GB)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

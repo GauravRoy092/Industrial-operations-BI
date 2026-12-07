@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "perf-kpi-dist",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 3,
+    "height": 130,
+    "width": 455,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_agv_minute"
+                    }
+                  },
+                  "Property": "Total AGV Distance (km)"
+                }
+              },
+              "queryRef": "fact_agv_minute.Total AGV Distance (km)",
+              "nativeQueryRef": "Total AGV Distance (km)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total AGV Distance (km)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

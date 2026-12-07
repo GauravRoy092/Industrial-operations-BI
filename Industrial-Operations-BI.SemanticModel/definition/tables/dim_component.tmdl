@@ -1,0 +1,136 @@
+table dim_component
+	lineageTag: 96b2bb14-a8c7-4d62-9c89-c7b0a0a53a4d
+
+	column component_key
+		dataType: string
+		lineageTag: 0f687590-df3a-4b8e-b716-afa6a68fa99a
+		summarizeBy: none
+		sourceColumn: component_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column component_name
+		dataType: string
+		lineageTag: 97ed3525-4de5-4377-94eb-6177d92d5244
+		summarizeBy: none
+		sourceColumn: component_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_name
+		dataType: string
+		lineageTag: d62056d0-a987-45db-8cf0-6a001bf67347
+		summarizeBy: none
+		sourceColumn: base_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 70e18500-e28b-464a-ad30-ff5d6463bbc6
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_key
+		dataType: string
+		lineageTag: 1719b4a0-4d20-4e33-9695-efd839fc7cfd
+		summarizeBy: none
+		sourceColumn: line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_suffix
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e1549f5-2501-466b-9c79-faaf00239d69
+		summarizeBy: sum
+		sourceColumn: line_suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_mobile
+		dataType: int64
+		formatString: 0
+		lineageTag: cab788a0-8516-440f-b89f-34f8048b57d1
+		summarizeBy: sum
+		sourceColumn: is_mobile
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_agv
+		dataType: int64
+		formatString: 0
+		lineageTag: 019dd858-e9c1-4c6b-97e1-a969ca7e2a95
+		summarizeBy: sum
+		sourceColumn: is_agv
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_storage
+		dataType: int64
+		formatString: 0
+		lineageTag: 98928537-9642-403e-bb40-b2ee6468bb0e
+		summarizeBy: sum
+		sourceColumn: is_storage
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_comms
+		dataType: int64
+		formatString: 0
+		lineageTag: f1dac978-4c05-4450-bcbd-30670b935611
+		summarizeBy: sum
+		sourceColumn: in_comms
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_states
+		dataType: int64
+		formatString: 0
+		lineageTag: dd3f0967-1ae3-490e-a9a3-7bc1a3a8b5c1
+		summarizeBy: sum
+		sourceColumn: in_states
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_positions
+		dataType: int64
+		formatString: 0
+		lineageTag: 67893a0b-04c0-4a0f-8322-a993288724d1
+		summarizeBy: sum
+		sourceColumn: in_positions
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_samples
+		dataType: int64
+		formatString: 0
+		lineageTag: 02b06387-0e0d-4b5b-b71f-e653d04db74e
+		summarizeBy: sum
+		sourceColumn: position_samples
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: d09a784b-4f37-4a22-988c-5cc679d86bfa
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_component = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_component_Sheet = Source{[Item="dim_component",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dim_component_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"component_key", type text}, {"component_name", type text}, {"base_name", type text}, {"role", type text}, {"line_key", type text}, {"line_suffix", Int64.Type}, {"is_mobile", Int64.Type}, {"is_agv", Int64.Type}, {"is_storage", Int64.Type}, {"in_comms", Int64.Type}, {"in_states", Int64.Type}, {"in_positions", Int64.Type}, {"position_samples", Int64.Type}, {"site_key", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

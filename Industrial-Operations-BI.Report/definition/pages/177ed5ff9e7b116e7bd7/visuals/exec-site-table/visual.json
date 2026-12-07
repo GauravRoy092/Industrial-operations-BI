@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "exec-site-table",
+  "position": {
+    "x": 20,
+    "y": 650,
+    "z": 10,
+    "height": 410,
+    "width": 1880,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_site"
+                    }
+                  },
+                  "Property": "site_name"
+                }
+              },
+              "queryRef": "dim_site.site_name",
+              "nativeQueryRef": "site_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_site"
+                    }
+                  },
+                  "Property": "site_type"
+                }
+              },
+              "queryRef": "dim_site.site_type",
+              "nativeQueryRef": "site_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Total Cost Saving"
+                }
+              },
+              "queryRef": "fact_site_kpi.Total Cost Saving",
+              "nativeQueryRef": "Total Cost Saving"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Total Processing Volume"
+                }
+              },
+              "queryRef": "fact_site_kpi.Total Processing Volume",
+              "nativeQueryRef": "Total Processing Volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Total Robots"
+                }
+              },
+              "queryRef": "fact_site_kpi.Total Robots",
+              "nativeQueryRef": "Total Robots"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Cost Saving per Robot"
+                }
+              },
+              "queryRef": "fact_site_kpi.Cost Saving per Robot",
+              "nativeQueryRef": "Cost Saving per Robot"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Avg Active Share %"
+                }
+              },
+              "queryRef": "fact_site_kpi.Avg Active Share %",
+              "nativeQueryRef": "Avg Active Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Incidents per 100k Units"
+                }
+              },
+              "queryRef": "fact_site_kpi.Incidents per 100k Units",
+              "nativeQueryRef": "Incidents per 100k Units"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Site Operations Scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

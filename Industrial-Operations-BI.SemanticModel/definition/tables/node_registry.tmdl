@@ -1,0 +1,51 @@
+table node_registry
+	lineageTag: d5256f3a-8d42-4849-8074-946c1162e067
+
+	column name
+		dataType: string
+		lineageTag: 1c7c3149-6e52-4862-b798-73e954bf0dd2
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_comms
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d41a9b3-f9c7-4f4b-a657-eeed8a41d395
+		summarizeBy: sum
+		sourceColumn: in_comms
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_states
+		dataType: int64
+		formatString: 0
+		lineageTag: a27f6882-8e25-41cf-b3c7-e9e9f354fc8e
+		summarizeBy: sum
+		sourceColumn: in_states
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_positions
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd511e2-8c31-44b2-befc-1ce60895cca9
+		summarizeBy: sum
+		sourceColumn: in_positions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition node_registry = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    node_registry_Sheet = Source{[Item="node_registry",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(node_registry_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"name", type text}, {"in_comms", Int64.Type}, {"in_states", Int64.Type}, {"in_positions", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_component","dim_line","dim_message_type","dim_site","dim_state","dim_time","dim_zone","fact_agv_minute","fact_anomaly_minute","fact_communications_minute","fact_equipment_state","fact_position_map","fact_site_kpi","node_registry","unified_site_operations"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_component
+ref table dim_line
+ref table dim_message_type
+ref table dim_site
+ref table dim_state
+ref table dim_time
+ref table DateTableTemplate_dd80d552-8d2d-42d6-ac33-bb33eb61764d
+ref table LocalDateTable_6d867670-f8ad-4062-a8c8-6dc8bddff369
+ref table LocalDateTable_bb9c980f-ac69-4893-aa0d-fe56a003b040
+ref table dim_zone
+ref table fact_agv_minute
+ref table fact_anomaly_minute
+ref table fact_communications_minute
+ref table fact_equipment_state
+ref table fact_position_map
+ref table fact_site_kpi
+ref table node_registry
+ref table unified_site_operations
+
+ref cultureInfo en-GB
+

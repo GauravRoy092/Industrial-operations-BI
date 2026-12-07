@@ -1,0 +1,96 @@
+table fact_position_map
+	lineageTag: 2ca630cc-374c-4bae-bee8-55bf09236476
+
+	column component_key
+		dataType: string
+		lineageTag: 1c8a4a1a-9849-49c7-bb99-8560036088e3
+		summarizeBy: none
+		sourceColumn: component_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 857a1b0d-a1c3-498f-a67c-3b54966f428f
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_mobile
+		dataType: int64
+		formatString: 0
+		lineageTag: 1062cd59-9fa2-41e9-9f34-6387c35630ce
+		summarizeBy: sum
+		sourceColumn: is_mobile
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bee0561-0755-4ebc-89a1-c190558aa8f5
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column x_m
+		dataType: double
+		lineageTag: a39eb4fe-5b4c-496b-ab8a-6308df1ecfde
+		summarizeBy: sum
+		sourceColumn: x_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column y_m
+		dataType: double
+		lineageTag: 9a09bc09-7fdd-4b5f-b71d-4d165cd42750
+		summarizeBy: sum
+		sourceColumn: y_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_m
+		dataType: double
+		lineageTag: 421f94be-2734-4576-9a58-899780a22e43
+		summarizeBy: sum
+		sourceColumn: z_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column zone_key
+		dataType: string
+		lineageTag: 6964f84f-a0c6-48a1-a17f-4c3dc5fcbd3d
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: 13ac4ee8-ed8d-4d4b-88f7-f5e7344b6cdc
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_position_map = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_position_map_Sheet = Source{[Item="fact_position_map",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_position_map_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"component_key", type text}, {"role", type text}, {"is_mobile", Int64.Type}, {"time_key", Int64.Type}, {"x_m", type number}, {"y_m", type number}, {"z_m", type number}, {"zone_key", type text}, {"site_key", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

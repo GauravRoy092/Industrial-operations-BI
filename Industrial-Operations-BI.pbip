@@ -1,0 +1,13 @@
+﻿{
+  "version": "1.0",
+  "artifacts": [
+    {
+      "report": {
+        "path": "Industrial-Operations-BI.Report"
+      }
+    }
+  ],
+  "settings": {
+    "enableAutoRecovery": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "net-anom-driver",
+  "position": {
+    "x": 20,
+    "y": 650,
+    "z": 7,
+    "height": 410,
+    "width": 613,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_anomaly_minute"
+                    }
+                  },
+                  "Property": "anomaly_driver"
+                }
+              },
+              "queryRef": "fact_anomaly_minute.anomaly_driver",
+              "nativeQueryRef": "anomaly_driver"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_anomaly_minute"
+                    }
+                  },
+                  "Property": "Avg Anomaly Score"
+                }
+              },
+              "queryRef": "fact_anomaly_minute.Avg Anomaly Score",
+              "nativeQueryRef": "Avg Anomaly Score"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Anomaly Score by Driver'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

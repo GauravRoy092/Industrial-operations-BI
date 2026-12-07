@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "perf-equip-state",
+  "position": {
+    "x": 20,
+    "y": 650,
+    "z": 9,
+    "height": 410,
+    "width": 1880,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_state"
+                    }
+                  },
+                  "Property": "state_category"
+                }
+              },
+              "queryRef": "dim_state.state_category",
+              "nativeQueryRef": "state_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipment_state"
+                    }
+                  },
+                  "Property": "Total Equipment Duration (hrs)"
+                }
+              },
+              "queryRef": "fact_equipment_state.Total Equipment Duration (hrs)",
+              "nativeQueryRef": "Total Equipment Duration (hrs)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Equipment Duration (hrs) by State Category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

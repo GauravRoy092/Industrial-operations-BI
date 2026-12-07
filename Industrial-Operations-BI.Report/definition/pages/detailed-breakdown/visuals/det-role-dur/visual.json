@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "det-role-dur",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 3,
+    "height": 460,
+    "width": 930,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_component"
+                    }
+                  },
+                  "Property": "role"
+                }
+              },
+              "queryRef": "dim_component.role",
+              "nativeQueryRef": "role"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipment_state"
+                    }
+                  },
+                  "Property": "Total Equipment Duration (hrs)"
+                }
+              },
+              "queryRef": "fact_equipment_state.Total Equipment Duration (hrs)",
+              "nativeQueryRef": "Total Equipment Duration (hrs)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Equipment Duration (hrs) by Component Role'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

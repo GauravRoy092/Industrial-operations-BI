@@ -1,0 +1,41 @@
+table dim_state
+	lineageTag: bb9a893b-a0c0-4712-9bc0-ca9607582656
+
+	column state_key
+		dataType: string
+		lineageTag: e37ace6f-e378-4049-8bd3-3ba87c4d802e
+		summarizeBy: none
+		sourceColumn: state_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_category
+		dataType: string
+		lineageTag: fb9e3667-3f6b-472f-95e1-8dc91d254c5f
+		summarizeBy: none
+		sourceColumn: state_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: ba41a7c1-8efe-4a4f-8916-c0334e836e2a
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_state_Sheet = Source{[Item="dim_state",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dim_state_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"state_key", type text}, {"state_category", type text}, {"is_active", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

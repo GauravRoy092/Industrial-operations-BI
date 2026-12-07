@@ -1,0 +1,95 @@
+relationship 6775c2d6-2830-4f46-be09-22fe0f590304
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_time.minute_timestamp
+	toColumn: LocalDateTable_6d867670-f8ad-4062-a8c8-6dc8bddff369.Date
+
+relationship cb2628c9-7e48-4382-951f-8ffbf4e33216
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_time.date_key
+	toColumn: LocalDateTable_bb9c980f-ac69-4893-aa0d-fe56a003b040.Date
+
+relationship AutoDetected_f0fe56bb-bf01-4778-ac90-ca45e241c3ed
+	fromColumn: fact_agv_minute.component_key
+	toColumn: dim_component.component_key
+
+relationship AutoDetected_ef4a6d88-2a34-4b13-9935-2cda00bbf5ca
+	fromColumn: fact_equipment_state.component_key
+	toColumn: dim_component.component_key
+
+relationship AutoDetected_1183d73a-554d-4627-8879-6f5392356841
+	fromColumn: fact_position_map.component_key
+	toColumn: dim_component.component_key
+
+relationship AutoDetected_20c3e7cb-759a-48f4-88fa-defa114c27a5
+	fromColumn: dim_component.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_6e0212ce-73e3-4b70-aa13-b207dc1cc53c
+	isActive: false
+	fromColumn: fact_agv_minute.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_47d32408-6d82-48e1-8d1b-82d10f1fd514
+	fromColumn: fact_communications_minute.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_b70ea5d2-47eb-4077-b7db-87faa53e7ae5
+	isActive: false
+	fromColumn: fact_equipment_state.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_4a7d907c-f039-4171-93fc-eb6cdeb7bda9
+	isActive: false
+	fromColumn: fact_position_map.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_f37131b1-80dd-410f-9272-4b5220b7e067
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_site_kpi.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_33151d54-cdc0-452d-b492-fd34a9ea8eb4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: unified_site_operations.site_key
+	toColumn: dim_site.site_key
+
+relationship AutoDetected_ad47aaee-5242-4e3f-b4f5-ac9329b54f70
+	fromColumn: fact_communications_minute.message_type_key
+	toColumn: dim_message_type.message_type_key
+
+relationship AutoDetected_5ef8657c-06b7-4681-8826-f2f1f0a67e80
+	fromColumn: fact_equipment_state.state_key
+	toColumn: dim_state.state_key
+
+relationship AutoDetected_b6f77182-f95c-4e08-93c5-d44ce9db8eb4
+	fromColumn: fact_agv_minute.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_688a43e3-bd7e-4cbd-972d-358b72411d03
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_anomaly_minute.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_2300e9b2-8e53-4cf7-b38e-2638e6fd9059
+	fromColumn: fact_communications_minute.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_1870ccdf-7e87-41f1-8e01-6405bc18f263
+	fromColumn: fact_equipment_state.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_584c6582-4f03-434b-9977-eb803720f1fa
+	fromColumn: fact_position_map.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_4b1b6925-8fe5-485c-80cc-d0640e6231e5
+	fromColumn: fact_agv_minute.zone_key
+	toColumn: dim_zone.zone_key
+
+relationship AutoDetected_ef7d8965-2be4-4a5a-abd4-38e511e4a532
+	fromColumn: fact_position_map.zone_key
+	toColumn: dim_zone.zone_key
+

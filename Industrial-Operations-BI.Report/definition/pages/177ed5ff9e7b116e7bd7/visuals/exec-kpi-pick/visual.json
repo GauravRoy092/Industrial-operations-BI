@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "exec-kpi-pick",
+  "position": {
+    "x": 1540,
+    "y": 90,
+    "z": 7,
+    "height": 130,
+    "width": 360,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Avg Pick Time (s)"
+                }
+              },
+              "queryRef": "fact_site_kpi.Avg Pick Time (s)",
+              "nativeQueryRef": "Avg Pick Time (s)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Pick Time (sec)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

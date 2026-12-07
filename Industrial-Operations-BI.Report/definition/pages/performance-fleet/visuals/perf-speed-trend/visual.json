@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "perf-speed-trend",
+  "position": {
+    "x": 20,
+    "y": 240,
+    "z": 7,
+    "height": 390,
+    "width": 930,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_time"
+                    }
+                  },
+                  "Property": "hour_of_day"
+                }
+              },
+              "queryRef": "dim_time.hour_of_day",
+              "nativeQueryRef": "hour_of_day"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_agv_minute"
+                    }
+                  },
+                  "Property": "Avg AGV Speed (m/s)"
+                }
+              },
+              "queryRef": "fact_agv_minute.Avg AGV Speed (m/s)",
+              "nativeQueryRef": "Avg AGV Speed (m/s)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AGV Average Speed (m/s) by Hour of Day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

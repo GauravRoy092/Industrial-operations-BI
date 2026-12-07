@@ -1,0 +1,109 @@
+table fact_communications_minute
+	lineageTag: 68361986-5199-49b6-ab53-65253caf26bf
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b26ccc-2109-497c-8716-f6be306a6713
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column transmitter_key
+		dataType: string
+		lineageTag: da12082b-a3e0-4b38-bc42-7146827d5951
+		summarizeBy: none
+		sourceColumn: transmitter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column receiver_key
+		dataType: string
+		lineageTag: 45bdb4c0-e142-4ec5-9304-83c785f84cb6
+		summarizeBy: none
+		sourceColumn: receiver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column message_type_key
+		dataType: string
+		lineageTag: e34ac6d2-36e5-402f-884d-33334d5717b5
+		summarizeBy: none
+		sourceColumn: message_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_key
+		dataType: string
+		lineageTag: 4248c020-4611-4be1-a219-4deda0ff6eaf
+		summarizeBy: none
+		sourceColumn: line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: 6dda7dc6-6c4f-426e-86d2-775e9b692cc8
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column messages
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ed73e41-8e7b-4dc7-9ccc-102989cc2359
+		summarizeBy: sum
+		sourceColumn: messages
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload_bytes
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a7387b-63f7-4746-9771-cfcab0a112fd
+		summarizeBy: sum
+		sourceColumn: payload_bytes
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_periodic
+		dataType: int64
+		formatString: 0
+		lineageTag: ce244b66-7df8-445a-b36d-6897927d3df8
+		summarizeBy: sum
+		sourceColumn: is_periodic
+
+		annotation SummarizationSetBy = Automatic
+
+	column requires_ack
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ce3cfc0-34f5-4e47-a2c2-0312bb510501
+		summarizeBy: sum
+		sourceColumn: requires_ack
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total industrial network messages transmitted.
+	measure 'Total Messages' = SUM(fact_communications_minute[messages])
+		formatString: #,##0
+
+	/// Total network payload in gigabytes.
+	measure 'Total Payload (GB)' = DIVIDE(SUM(fact_communications_minute[payload_bytes]), 1073741824, 0)
+		formatString: #,##0.00
+
+	partition fact_communications_minute = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_communications_minute_Sheet = Source{[Item="fact_communications_minute",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_communications_minute_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"time_key", Int64.Type}, {"transmitter_key", type text}, {"receiver_key", type text}, {"message_type_key", type text}, {"line_key", type text}, {"site_key", type text}, {"messages", Int64.Type}, {"payload_bytes", Int64.Type}, {"is_periodic", Int64.Type}, {"requires_ack", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

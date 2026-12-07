@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "det-equip-table",
+  "position": {
+    "x": 20,
+    "y": 570,
+    "z": 5,
+    "height": 490,
+    "width": 1880,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_site"
+                    }
+                  },
+                  "Property": "site_name"
+                }
+              },
+              "queryRef": "dim_site.site_name",
+              "nativeQueryRef": "site_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_component"
+                    }
+                  },
+                  "Property": "role"
+                }
+              },
+              "queryRef": "dim_component.role",
+              "nativeQueryRef": "role"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_state"
+                    }
+                  },
+                  "Property": "state_category"
+                }
+              },
+              "queryRef": "dim_state.state_category",
+              "nativeQueryRef": "state_category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipment_state"
+                    }
+                  },
+                  "Property": "Total Equipment Duration (hrs)"
+                }
+              },
+              "queryRef": "fact_equipment_state.Total Equipment Duration (hrs)",
+              "nativeQueryRef": "Total Equipment Duration (hrs)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipment_state"
+                    }
+                  },
+                  "Property": "Equipment Active Share %"
+                }
+              },
+              "queryRef": "fact_equipment_state.Equipment Active Share %",
+              "nativeQueryRef": "Equipment Active Share %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Equipment & Component Operational Detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

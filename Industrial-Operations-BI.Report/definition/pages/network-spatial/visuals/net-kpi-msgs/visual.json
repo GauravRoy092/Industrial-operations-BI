@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "net-kpi-msgs",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 3,
+    "height": 130,
+    "width": 613,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_communications_minute"
+                    }
+                  },
+                  "Property": "Total Messages"
+                }
+              },
+              "queryRef": "fact_communications_minute.Total Messages",
+              "nativeQueryRef": "Total Messages"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Messages'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

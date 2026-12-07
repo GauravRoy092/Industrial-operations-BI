@@ -1,0 +1,248 @@
+table fact_site_kpi
+	lineageTag: 20cfd584-6374-427f-b596-a3e8afb81e11
+
+	column site_key
+		dataType: string
+		lineageTag: 4cbc936e-1324-4182-9edb-1466a6e682df
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: 3d5f335d-5e80-454d-ac53-ceb3287234eb
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_type
+		dataType: string
+		lineageTag: 2fe05f8d-42d1-4774-abe8-bb96c73a1617
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: adaa3b26-c35c-4730-abec-a4fda9942e1f
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column telemetry_available
+		dataType: int64
+		formatString: 0
+		lineageTag: e5365f2a-e688-4c55-92b4-5dc760f5c843
+		summarizeBy: sum
+		sourceColumn: telemetry_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d8ef9dc-f1c1-4e12-911f-960ba7724494
+		summarizeBy: sum
+		sourceColumn: benchmark_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column robotics_installed
+		dataType: int64
+		formatString: 0
+		lineageTag: d3e60067-2d9e-41dc-b9a8-6e65f3e431ab
+		summarizeBy: sum
+		sourceColumn: robotics_installed
+
+		annotation SummarizationSetBy = Automatic
+
+	column robots_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bfafa81c-e297-4179-8460-2dfe38b31124
+		summarizeBy: sum
+		sourceColumn: robots_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column workforce_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 374d953a-8568-4845-af14-5afb7102fb3e
+		summarizeBy: sum
+		sourceColumn: workforce_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column automation_assets
+		dataType: int64
+		formatString: 0
+		lineageTag: fd32c9f9-75a2-4f88-99c8-a0d9e4498f41
+		summarizeBy: sum
+		sourceColumn: automation_assets
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_hours
+		dataType: double
+		lineageTag: 79d743bb-65a1-45c6-a2de-8372e89dfae8
+		summarizeBy: sum
+		sourceColumn: operational_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_volume_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a99b2d1-ab18-4bec-ac62-f5df65dd82ed
+		summarizeBy: sum
+		sourceColumn: processing_volume_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cea7915-10dd-4760-9ba4-16165162a8ea
+		summarizeBy: sum
+		sourceColumn: transport_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column incidents
+		dataType: int64
+		formatString: 0
+		lineageTag: 32b942a2-4765-4d3c-8241-0da230498969
+		summarizeBy: sum
+		sourceColumn: incidents
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_pick_time_sec
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b70877-b99b-4717-b58e-5391c815ce32
+		summarizeBy: sum
+		sourceColumn: avg_pick_time_sec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_saving_usd
+		dataType: int64
+		formatString: 0
+		lineageTag: c807da2f-a6a1-4ed8-ba00-4e2e32986dd1
+		summarizeBy: sum
+		sourceColumn: cost_saving_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column messages_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 14327d4e-ff7f-4225-bc99-5c0681d20a9a
+		summarizeBy: sum
+		sourceColumn: messages_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload_gb
+		dataType: double
+		lineageTag: 8c9fd8b6-933f-4d62-9686-a6928b40d267
+		summarizeBy: sum
+		sourceColumn: payload_gb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_share_pct
+		dataType: double
+		lineageTag: 5abc3404-580e-441f-b66b-480e5ee0c20b
+		summarizeBy: sum
+		sourceColumn: active_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_per_robot
+		dataType: double
+		lineageTag: beaba792-4136-4d82-8ef9-4174f8a4b083
+		summarizeBy: sum
+		sourceColumn: volume_per_robot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incidents_per_100k_units
+		dataType: double
+		lineageTag: 3a7c9d3f-3385-44a4-ae16-f928e97aee0c
+		summarizeBy: sum
+		sourceColumn: incidents_per_100k_units
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_saving_per_robot
+		dataType: double
+		lineageTag: abe17af5-dbdd-4a74-bfce-fe33f7ed75a8
+		summarizeBy: sum
+		sourceColumn: cost_saving_per_robot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Total annualised cost savings in USD across selected sites.
+	measure 'Total Cost Saving' = SUM(fact_site_kpi[cost_saving_usd])
+		formatString: $#,##0
+
+	/// Total units processed across selected sites.
+	measure 'Total Processing Volume' = SUM(fact_site_kpi[processing_volume_units])
+		formatString: #,##0
+
+	/// Total robotics units installed across selected sites.
+	measure 'Total Robots' = SUM(fact_site_kpi[robots_count])
+		formatString: #,##0
+
+	/// Total operational workforce headcount.
+	measure 'Total Workforce' = SUM(fact_site_kpi[workforce_count])
+		formatString: #,##0
+
+	/// Average pick time in seconds.
+	measure 'Avg Pick Time (s)' = AVERAGE(fact_site_kpi[avg_pick_time_sec])
+		formatString: 0.0
+
+	/// Safety and operational incidents per 100,000 processed units.
+	measure 'Incidents per 100k Units' = DIVIDE(SUM(fact_site_kpi[incidents]) * 100000, SUM(fact_site_kpi[processing_volume_units]), 0)
+		formatString: 0.00
+
+	/// Average active operational share percentage.
+	measure 'Avg Active Share %' = AVERAGE(fact_site_kpi[active_share_pct]) / 100
+		formatString: 0.0%
+
+	/// Cost saving generated per installed robot.
+	measure 'Cost Saving per Robot' = DIVIDE([Total Cost Saving], [Total Robots], 0)
+		formatString: $#,##0
+
+	partition fact_site_kpi = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_site_kpi_Sheet = Source{[Item="fact_site_kpi",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_site_kpi_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"site_key", type text}, {"site_name", type text}, {"site_type", type text}, {"source", type text}, {"telemetry_available", Int64.Type}, {"benchmark_available", Int64.Type}, {"robotics_installed", Int64.Type}, {"robots_count", Int64.Type}, {"workforce_count", Int64.Type}, {"automation_assets", Int64.Type}, {"operational_hours", type number}, {"processing_volume_units", Int64.Type}, {"transport_events", Int64.Type}, {"incidents", Int64.Type}, {"avg_pick_time_sec", Int64.Type}, {"cost_saving_usd", Int64.Type}, {"messages_total", Int64.Type}, {"payload_gb", type number}, {"active_share_pct", type number}, {"volume_per_robot", type number}, {"incidents_per_100k_units", type number}, {"cost_saving_per_robot", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

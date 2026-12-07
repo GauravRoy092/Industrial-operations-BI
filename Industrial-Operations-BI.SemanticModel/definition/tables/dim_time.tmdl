@@ -1,0 +1,90 @@
+table dim_time
+	lineageTag: ecdc01b0-6458-4044-89a1-a7be7f8c2e08
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 63371380-960c-43cd-974f-96738838688d
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0738086a-eedf-4711-a382-52c102a7e0dd
+		summarizeBy: none
+		sourceColumn: minute_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 6775c2d6-2830-4f46-be09-22fe0f590304
+			defaultHierarchy: LocalDateTable_6d867670-f8ad-4062-a8c8-6dc8bddff369.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18bd08bf-cdd9-4d16-86da-1d32d4bfa534
+		summarizeBy: none
+		sourceColumn: date_key
+
+		variation Variation
+			isDefault
+			relationship: cb2628c9-7e48-4382-951f-8ffbf4e33216
+			defaultHierarchy: LocalDateTable_bb9c980f-ac69-4893-aa0d-fe56a003b040.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ca44ce-7602-4be4-803b-5a2baad21743
+		summarizeBy: sum
+		sourceColumn: hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute_of_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: c7ddfde1-8cfa-4e12-b806-4309a7ff89fb
+		summarizeBy: sum
+		sourceColumn: minute_of_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift
+		dataType: string
+		lineageTag: fa435329-daec-4dd2-9924-fd4bf5e7a6e8
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_boundary
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e115924-5032-45aa-8a65-3ce7b700a482
+		summarizeBy: sum
+		sourceColumn: is_boundary
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_time_Sheet = Source{[Item="dim_time",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dim_time_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"time_key", Int64.Type}, {"minute_timestamp", type datetime}, {"date_key", type date}, {"hour_of_day", Int64.Type}, {"minute_of_hour", Int64.Type}, {"shift", type text}, {"is_boundary", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

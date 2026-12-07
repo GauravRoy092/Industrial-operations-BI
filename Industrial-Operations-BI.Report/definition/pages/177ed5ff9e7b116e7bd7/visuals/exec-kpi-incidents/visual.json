@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "exec-kpi-incidents",
+  "position": {
+    "x": 1160,
+    "y": 90,
+    "z": 6,
+    "height": 130,
+    "width": 360,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_site_kpi"
+                    }
+                  },
+                  "Property": "Incidents per 100k Units"
+                }
+              },
+              "queryRef": "fact_site_kpi.Incidents per 100k Units",
+              "nativeQueryRef": "Incidents per 100k Units"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incidents / 100k Units'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

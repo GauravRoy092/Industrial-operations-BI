@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "perf-kpi-dur",
+  "position": {
+    "x": 1445,
+    "y": 90,
+    "z": 6,
+    "height": 130,
+    "width": 455,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipment_state"
+                    }
+                  },
+                  "Property": "Total Equipment Duration (hrs)"
+                }
+              },
+              "queryRef": "fact_equipment_state.Total Equipment Duration (hrs)",
+              "nativeQueryRef": "Total Equipment Duration (hrs)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Equipment Duration (hrs)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

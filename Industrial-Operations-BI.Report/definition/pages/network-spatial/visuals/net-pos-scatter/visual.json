@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "net-pos-scatter",
+  "position": {
+    "x": 653,
+    "y": 240,
+    "z": 8,
+    "height": 820,
+    "width": 1247,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_component"
+                    }
+                  },
+                  "Property": "component_name"
+                }
+              },
+              "queryRef": "dim_component.component_name",
+              "nativeQueryRef": "component_name"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_position_map"
+                        }
+                      },
+                      "Property": "x_m"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(fact_position_map.x_m)",
+              "nativeQueryRef": "Avg x_m"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_position_map"
+                        }
+                      },
+                      "Property": "y_m"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Average(fact_position_map.y_m)",
+              "nativeQueryRef": "Avg y_m"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Component Spatial Position Map (X vs Y metres)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

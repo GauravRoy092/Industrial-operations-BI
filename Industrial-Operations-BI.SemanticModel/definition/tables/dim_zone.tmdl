@@ -1,0 +1,61 @@
+table dim_zone
+	lineageTag: 7cebad28-3ffa-4855-9bc1-07bbd2a8cbbc
+
+	column zone_key
+		dataType: string
+		lineageTag: 54ca67f1-9a9e-4c55-a1ca-035b10a8e21f
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_name
+		dataType: string
+		lineageTag: 6ef7407d-8fbd-4562-97d3-1b09e28b9007
+		summarizeBy: none
+		sourceColumn: zone_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column x_m
+		dataType: double
+		lineageTag: 7d120213-408d-410c-b414-c418c976aa97
+		summarizeBy: sum
+		sourceColumn: x_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column y_m
+		dataType: double
+		lineageTag: 3cd54fcf-0000-46f8-88c1-e0f87647c022
+		summarizeBy: sum
+		sourceColumn: y_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column zone_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 6273faf4-245d-4c15-b800-09ec8fd0f79e
+		summarizeBy: sum
+		sourceColumn: zone_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_zone = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_zone_Sheet = Source{[Item="dim_zone",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dim_zone_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"zone_key", type text}, {"zone_name", type text}, {"x_m", type number}, {"y_m", type number}, {"zone_order", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

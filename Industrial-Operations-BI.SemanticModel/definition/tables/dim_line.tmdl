@@ -1,0 +1,39 @@
+table dim_line
+	lineageTag: 0320c98f-845a-4382-b171-a238ce00e77d
+
+	column Column1
+		dataType: string
+		lineageTag: ca0d4738-6e72-41b9-b3e9-d5dedbdb195a
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 5b623e7c-3b3a-486b-9296-96a1e95c2563
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 9cfb2c46-15e7-43eb-ada0-f4bf041d9aab
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_line = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_line_Sheet = Source{[Item="dim_line",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dim_line_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

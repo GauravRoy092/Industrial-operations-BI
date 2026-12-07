@@ -1,0 +1,115 @@
+table dim_message_type
+	lineageTag: 1ce1ba16-3897-4a07-be99-bb7455619303
+
+	column message_type_key
+		dataType: string
+		lineageTag: 6172b4ea-3db6-4624-8c3d-404c3d4e1d08
+		summarizeBy: none
+		sourceColumn: message_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column message_category
+		dataType: string
+		lineageTag: c163d55e-9f76-407b-adb2-309f68d6ded4
+		summarizeBy: none
+		sourceColumn: message_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_periodic
+		dataType: int64
+		formatString: 0
+		lineageTag: 09f33275-20b5-469f-ae01-df6208ef5b00
+		summarizeBy: none
+		sourceColumn: is_periodic
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: acc52ae3-4405-4145-8c6c-2e5391a906b6
+		summarizeBy: none
+		sourceColumn: period_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_size_bytes
+		dataType: int64
+		formatString: 0
+		lineageTag: 65657d89-2fef-4f01-8679-7717cccbee3a
+		summarizeBy: none
+		sourceColumn: avg_size_bytes
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_size_bytes
+		dataType: int64
+		formatString: 0
+		lineageTag: a9c666ac-8e16-4d37-b2c4-f40e100c0866
+		summarizeBy: none
+		sourceColumn: max_size_bytes
+
+		annotation SummarizationSetBy = Automatic
+
+	column latency_requirement_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: f4fc2f54-3170-4a44-a46f-b113aefbea79
+		summarizeBy: none
+		sourceColumn: latency_requirement_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column reliability_requirement_pct
+		dataType: double
+		lineageTag: 1aff7cd8-cbb6-409e-91ec-6b5441fc7dd8
+		summarizeBy: none
+		sourceColumn: reliability_requirement_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column requires_ack
+		dataType: int64
+		formatString: 0
+		lineageTag: 6969e9c0-d0ba-4c25-a0ef-898cbcd4afb9
+		summarizeBy: none
+		sourceColumn: requires_ack
+
+		annotation SummarizationSetBy = Automatic
+
+	column messages_total
+		dataType: int64
+		formatString: 0
+		lineageTag: b9884a7f-d69d-404b-95f9-8311b05bee69
+		summarizeBy: none
+		sourceColumn: messages_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload_mb_total
+		dataType: double
+		lineageTag: c3a8b675-9d3f-4a61-9e8f-0fcb2c514f7c
+		summarizeBy: none
+		sourceColumn: payload_mb_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_message_type = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    dim_message_type_Sheet = Source{[Item="dim_message_type",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dim_message_type_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"message_type_key", type text}, {"message_category", type text}, {"is_periodic", Int64.Type}, {"period_ms", Int64.Type}, {"avg_size_bytes", Int64.Type}, {"max_size_bytes", Int64.Type}, {"latency_requirement_ms", Int64.Type}, {"reliability_requirement_pct", type number}, {"requires_ack", Int64.Type}, {"messages_total", Int64.Type}, {"payload_mb_total", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

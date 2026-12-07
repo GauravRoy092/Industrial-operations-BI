@@ -1,0 +1,125 @@
+table fact_anomaly_minute
+	lineageTag: e405c2cd-937d-4e50-8530-3617a4784e32
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b389b30e-d71b-4e4a-be00-41930759d62b
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column messages
+		dataType: int64
+		formatString: 0
+		lineageTag: b20e2a85-0432-4502-80cd-893ab6a7501e
+		summarizeBy: sum
+		sourceColumn: messages
+
+		annotation SummarizationSetBy = Automatic
+
+	column payload_mb
+		dataType: double
+		lineageTag: b9a6abb6-ff11-40b5-a685-7c98cfcec5da
+		summarizeBy: sum
+		sourceColumn: payload_mb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_senders
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a8163a5-f850-4752-816c-e24915e19b93
+		summarizeBy: sum
+		sourceColumn: active_senders
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_receivers
+		dataType: int64
+		formatString: 0
+		lineageTag: a93055dc-9292-4624-ae80-e4f63c3ef0ab
+		summarizeBy: sum
+		sourceColumn: active_receivers
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_links
+		dataType: int64
+		formatString: 0
+		lineageTag: 10c9f56f-cc74-45f6-8064-1f64d047df12
+		summarizeBy: sum
+		sourceColumn: active_links
+
+		annotation SummarizationSetBy = Automatic
+
+	column robust_z_max
+		dataType: double
+		lineageTag: 46f51755-da8c-43c6-b509-da9e28b9889a
+		summarizeBy: sum
+		sourceColumn: robust_z_max
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column anomaly_driver
+		dataType: string
+		lineageTag: a3c57177-3b26-4890-b306-5135e756e22c
+		summarizeBy: none
+		sourceColumn: anomaly_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column anomaly_score
+		dataType: double
+		lineageTag: f5a90a5e-271c-4a1a-bf97-0e10f6487b97
+		summarizeBy: sum
+		sourceColumn: anomaly_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_anomaly
+		dataType: int64
+		formatString: 0
+		lineageTag: 513d325a-4fd4-4746-a5ba-3be77a226816
+		summarizeBy: sum
+		sourceColumn: is_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_boundary
+		dataType: int64
+		formatString: 0
+		lineageTag: 60d052fa-167d-44d3-ab0d-cfa6d3a628c1
+		summarizeBy: sum
+		sourceColumn: is_boundary
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Share of observed minutes flagged as anomalous.
+	measure 'Anomaly Rate %' = DIVIDE(CALCULATE(COUNTROWS(fact_anomaly_minute), fact_anomaly_minute[is_anomaly] = 1), COUNTROWS(fact_anomaly_minute), 0)
+		formatString: 0.00%
+
+	/// Average anomaly score across observed minutes.
+	measure 'Avg Anomaly Score' = AVERAGE(fact_anomaly_minute[anomaly_score])
+		formatString: 0.00
+
+	partition fact_anomaly_minute = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\part2\data\Combined_Operations_Data.xlsx"), null, true),
+				    fact_anomaly_minute_Sheet = Source{[Item="fact_anomaly_minute",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(fact_anomaly_minute_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"time_key", Int64.Type}, {"messages", Int64.Type}, {"payload_mb", type number}, {"active_senders", Int64.Type}, {"active_receivers", Int64.Type}, {"active_links", Int64.Type}, {"robust_z_max", type number}, {"anomaly_driver", type text}, {"anomaly_score", type number}, {"is_anomaly", Int64.Type}, {"is_boundary", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
