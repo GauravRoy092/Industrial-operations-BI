@@ -1,7 +1,0 @@
-line_key,line_name,line_type
-INBOUND,Inbound warehouse,Warehouse
-L1,Line 1,Production line
-L2,Line 2,Production line
-L3,Line 3,Production line
-OUTBOUND,Outbound warehouse,Warehouse
-SHARED,Shared / plant-wide,Support
